@@ -39,3 +39,4 @@ Thumbs.db
 !.vscode/tasks.json
 *.swp
 *.swo
+.vscode-test
