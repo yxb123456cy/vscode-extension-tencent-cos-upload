@@ -18,6 +18,10 @@
       {
         "command": "tencent-cos-upload.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "tencent-cos-upload.configureCos",
+        "title": "Tencent COS: 配置 腾讯云COS"
       }
     ]
   },

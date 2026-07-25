@@ -1,6 +1,7 @@
 import * as path from 'path';
 import { IMAGE_EXTENSIONS } from '../constants';
-import { CosConfig } from '../types';
+import { CosConfig, CosCredentials } from '../types';
+import COS from 'cos-nodejs-sdk-v5';
 
 /** 判断是否为图片文件; */
 export function isImageFile(filePath: string): boolean {
@@ -27,4 +28,29 @@ export function getObjectUrl(config: CosConfig, key: string): string {
         .split('/')
         .map(encodeURIComponent)
         .join('/')}`;
+}
+/** 创建腾讯云COS客户端; */
+export function createCosClient(credentials: CosCredentials): COS {
+    return new COS({
+        SecretId: credentials.secretId,
+        SecretKey: credentials.secretKey
+    });
+}
+/** 错误message处理 */
+export function getCosErrorMessage(error: unknown): string {
+    if (error instanceof Error && error.message) {
+        return error.message;
+    }
+
+    if (typeof error === 'object' && error !== null) {
+        const value = error as {
+            error?: string;
+            Message?: string;
+            Code?: string;
+        };
+
+        return value.Message ?? value.error ?? value.Code ?? '未知错误';
+    }
+
+    return '未知错误';
 }
