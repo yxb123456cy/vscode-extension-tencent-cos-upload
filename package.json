@@ -2,6 +2,7 @@
   "name": "tencent-cos-upload",
   "displayName": "tencent-cos-upload",
   "description": "Tencent COS Upload - Upload files/folders to Tencent Cloud Object Storage with ease.",
+  "publisher": "9106e425-6044-6328-8af3-273311f4ab66",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
@@ -74,6 +75,7 @@
     "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
     "test": "vscode-test",
     "webview:dev": "cd webview  && bun run dev",
     "webview:build": "cd webview && bun run build"

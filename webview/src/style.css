@@ -1,296 +1,269 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    color-scheme: light dark;
+    font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    color: var(--vscode-foreground, #cccccc);
+    background: var(--vscode-sideBar-background, transparent);
+    font-size: var(--vscode-font-size, 13px);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    /* 将 Arco 设计变量对齐到 VS Code 主题 */
+    --color-bg-1: var(--vscode-sideBar-background, #1f1f1f);
+    --color-bg-2: var(--vscode-editorWidget-background, #252526);
+    --color-bg-3: var(--vscode-editorWidget-background, #252526);
+    --color-bg-4: var(--vscode-editorWidget-background, #2a2a2b);
+    --color-bg-5: var(--vscode-list-hoverBackground, #2a2d2e);
+    --color-bg-white: var(--vscode-editor-background, #1e1e1e);
+    --color-menu-dark-bg: var(--vscode-editorWidget-background, #252526);
+    --color-text-1: var(--vscode-foreground, #e0e0e0);
+    --color-text-2: var(--vscode-foreground, #cccccc);
+    --color-text-3: var(--vscode-descriptionForeground, #9d9d9d);
+    --color-text-4: var(--vscode-descriptionForeground, #808080);
+    --color-border: var(--vscode-panel-border, #2b2b2b);
+    --color-border-1: var(--vscode-panel-border, #2b2b2b);
+    --color-border-2: var(--vscode-input-border, #3c3c3c);
+    --color-border-3: var(--vscode-input-border, #3c3c3c);
+    --color-border-4: var(--vscode-focusBorder, #007fd4);
+    --color-fill-1: var(--vscode-editorWidget-background, #252526);
+    --color-fill-2: var(--vscode-input-background, #2b2b2b);
+    --color-fill-3: var(--vscode-list-hoverBackground, #2a2d2e);
+    --color-fill-4: var(--vscode-list-activeSelectionBackground, #37373d);
+    --primary-6: var(--vscode-button-background, #0e639c);
+    --primary-5: var(--vscode-button-hoverBackground, #1177bb);
+    --primary-7: var(--vscode-button-background, #0e639c);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+* { box-sizing: border-box; }
 
 body {
-  margin: 0;
+    margin: 0;
+    min-width: 240px;
+    background: var(--vscode-sideBar-background, transparent);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+button, input { font: inherit; }
+
+.cos-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+/* 顶部品牌栏 */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--vscode-sideBarSectionHeader-border, #2b2b2b);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--vscode-button-background, #0e639c);
+    color: var(--vscode-button-foreground, #fff);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: -.3px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.brand-meta { min-width: 0; }
+.brand-title { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+
+.brand-sub {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+    color: var(--vscode-descriptionForeground, #9d9d9d);
+    font-size: 11px;
 }
 
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.brand-sub .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vscode-descriptionForeground, #888);
 }
 
-.hero {
-  position: relative;
+.brand-sub.online .dot { background: var(--vscode-testing-iconPassed, #73c991); }
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+/* Tabs */
+.main-tabs { flex: 1; padding: 0 10px; }
+.main-tabs .arco-tabs-content { padding-top: 0; }
+.tab-body { display: flex; flex-direction: column; gap: 12px; padding: 12px 2px 24px; }
 
-  .base {
-    width: 170px;
+/* 图库工具条 */
+.gallery-toolbar { display: flex; align-items: center; gap: 8px; }
+.gallery-toolbar .search { flex: 1; }
+.gallery-spin { display: block; min-height: 120px; }
+
+.upload-tip { padding: 6px 10px; }
+.upload-tip-body { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.upload-tip-name { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 图库网格 */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 10px;
+}
+
+.image-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--vscode-panel-border, #2b2b2b);
+    border-radius: 7px;
+    background: var(--vscode-editorWidget-background, #252526);
+    cursor: pointer;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.image-card:hover {
+    border-color: var(--vscode-focusBorder, #007fd4);
+    transform: translateY(-1px);
+}
+
+.thumb {
     position: relative;
-    z-index: 0;
-  }
+    aspect-ratio: 1 / 1;
+    background: var(--vscode-editor-inactiveSelectionBackground, rgba(128, 128, 128, .12));
+    background-image:
+        linear-gradient(45deg, rgba(128, 128, 128, .12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(128, 128, 128, .12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(128, 128, 128, .12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(128, 128, 128, .12) 75%);
+    background-size: 14px 14px;
+    background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
 
-  .framework,
-  .vite {
+.thumb img {
     position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
-#app {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.ext-badge {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .3px;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.thumb-actions {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity .15s ease;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
+.image-card:hover .thumb-actions { opacity: 1; }
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
+.icon-btn {
+    display: grid;
+    place-items: center;
     width: 22px;
     height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+    border-radius: 5px;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .15s ease;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
+.icon-btn:hover { background: var(--vscode-button-background, #0e639c); }
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.image-info { padding: 6px 7px 7px; }
+
+.image-name {
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
+.image-meta {
+    margin-top: 2px;
+    color: var(--vscode-descriptionForeground, #9d9d9d);
+    font-size: 10px;
+}
 
-  .logo {
-    height: 18px;
-  }
+/* 设置页 */
+.settings-head { display: flex; align-items: center; justify-content: space-between; }
+.settings-title { font-weight: 600; }
+.config-form { padding: 12px; border: 1px solid var(--vscode-panel-border, #2b2b2b); border-radius: 8px; }
+.config-list { display: flex; flex-direction: column; gap: 6px; }
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
+.config-item {
     display: flex;
-    padding: 6px 12px;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+    gap: 9px;
+    padding: 9px 10px;
+    border: 1px solid var(--vscode-panel-border, #2b2b2b);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.config-item:hover { background: var(--vscode-list-hoverBackground, #2a2d2e); }
+.config-item.active { border-color: var(--vscode-focusBorder, #007fd4); background: var(--vscode-list-activeSelectionBackground, rgba(0, 127, 212, .1)); }
+
+.config-radio {
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--vscode-descriptionForeground, #888);
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.config-item.active .config-radio { border-color: var(--vscode-focusBorder, #007fd4); }
+.radio-dot { width: 7px; height: 7px; border-radius: 50%; background: transparent; }
+.config-item.active .radio-dot { background: var(--vscode-focusBorder, #007fd4); }
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+.config-detail { flex: 1; min-width: 0; }
+.config-name { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.config-desc {
+    overflow: hidden;
+    margin-top: 2px;
+    color: var(--vscode-descriptionForeground, #9d9d9d);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 预览弹窗 */
+.preview-image { display: block; max-width: 100%; max-height: 66vh; margin: 0 auto; object-fit: contain; }
+.preview-actions { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+
+/* Arco 组件微调，贴合 VS Code */
+.arco-btn-primary { background-color: var(--vscode-button-background, #0e639c); }
+.arco-btn-primary:hover { background-color: var(--vscode-button-hoverBackground, #1177bb); }
+.arco-input-wrapper,
+.arco-select-view { background-color: var(--vscode-input-background, #2b2b2b); border-color: var(--vscode-input-border, #3c3c3c); }
+.arco-input { color: var(--vscode-input-foreground, #ccc); }
+.arco-tabs-nav::before { background-color: var(--vscode-panel-border, #2b2b2b); }
+
+@media (max-width: 260px) {
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
 }

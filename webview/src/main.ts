@@ -1,5 +1,9 @@
 import { createApp } from 'vue';
 import './style.css';
 import App from './App.vue';
+import ArcoVueIcon from '@arco-design/web-vue/es/icon';
 import '@arco-design/web-vue/dist/arco.css';
-createApp(App).mount('#app');
+createApp(App)
+    .use(ArcoVueIcon)
+    .mount('#app');
+
