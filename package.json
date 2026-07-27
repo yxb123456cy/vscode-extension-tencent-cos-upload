@@ -3,7 +3,7 @@
   "displayName": "tencent-cos-upload",
   "description": "Quickly upload files and folders to Tencent COS.",
   "publisher": "LeafyCoding",
-  "icon": "resources/tencent-cos-upload.png",
+  "icon": "resources/tencent-cos-upload_compressed.png",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
@@ -51,14 +51,14 @@
         {
           "id": "tencentCosUpload",
           "title": "Tencent COS",
-          "icon": "resources/tencent-cos-upload.png"
+          "icon": "resources/tencent-cloud-cos.svg"
         }
       ]
     },
     "views": {
       "tencentCosUpload": [
         {
-          "icon": "resources/tencent-cos-upload.png",
+          "icon": "resources/tencent-cloud-cos.svg",
           "type": "webview",
           "id": "tencentCosUpload.sidebar",
           "name": "COS 管理",

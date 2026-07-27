@@ -12,3 +12,24 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 **/.vscode-test.*
+# 忽略各种文档和说明
+*.md
+agents.md
+design.md
+tasks.md
+
+# 忽略前端源码及依赖（只保留打包后的 dist 产物）
+webview/src/
+webview/node_modules/
+webview/yarn.lock
+webview/package.json
+webview/tsconfig.*
+webview/.gitignore
+webview/.vscode/
+
+# 忽略顶层源码和配置
+src/
+.vscode/
+.git*
+tsconfig.json
+esbuild.js
