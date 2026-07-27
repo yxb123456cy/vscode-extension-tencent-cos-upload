@@ -64,21 +64,22 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "pnpm run package",
-    "compile": "pnpm run webview:build && pnpm run check-types && pnpm run lint && node esbuild.js",
+    "vscode:prepublish": "yarn run package",
+    "compile": "yarn run webview:build && yarn run check-types && yarn run lint && node esbuild.js",
     "watch": "npm-run-all -p watch:*",
     "watch:esbuild": "node esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
-    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "package": "yarn run check-types && yarn run lint && node esbuild.js --production",
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
-    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "pretest": "yarn run compile-tests && yarn run compile && yarn run lint",
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
     "test": "vscode-test",
-    "webview:dev": "cd webview  && bun run dev",
-    "webview:build": "cd webview && bun run build"
+    "webview:dev": "cd webview  && yarn run dev",
+    "webview:build": "cd webview && yarn run build",
+    "vsce:package": "yarn run webview:build && vsce package"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
@@ -86,6 +87,7 @@
     "@types/vscode": "^1.125.0",
     "@vscode/test-cli": "^0.0.12",
     "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.2",
     "esbuild": "^0.27.3",
     "eslint": "^9.39.3",
     "npm-run-all": "^4.1.5",
