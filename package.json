@@ -16,12 +16,28 @@
   "contributes": {
     "commands": [
       {
-        "command": "tencent-cos-upload.helloWorld",
-        "title": "Hello World"
-      },
-      {
         "command": "tencent-cos-upload.configureCos",
         "title": "Tencent COS: 配置 腾讯云COS"
+      },
+      {
+        "command": "tencent-cos-upload.selectCosConfig",
+        "title": "Tencent COS: 选择配置"
+      },
+      {
+        "command": "tencent-cos-upload.deleteCosConfig",
+        "title": "Tencent COS: 删除配置"
+      },
+      {
+        "command": "tencent-cos-upload.testCosConfig",
+        "title": "Tencent COS: 测试配置"
+      },
+      {
+        "command": "tencent-cos-upload.uploadImage",
+        "title": "Tencent COS: 上传图片"
+      },
+      {
+        "command": "tencent-cos-upload.listImages",
+        "title": "Tencent COS: 获取图片 Object"
       }
     ]
   },
