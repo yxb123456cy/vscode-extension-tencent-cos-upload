@@ -39,7 +39,28 @@
         "command": "tencent-cos-upload.listImages",
         "title": "Tencent COS: 获取图片 Object"
       }
-    ]
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tencentCosUpload",
+          "title": "Tencent COS",
+          "icon": "resources/tencent-cloud-cos.svg"
+        }
+      ]
+    },
+    "views": {
+      "tencentCosUpload": [
+        {
+          "icon": "resources/tencent-cloud-cos.svg",
+          "type": "webview",
+          "id": "tencentCosUpload.sidebar",
+          "name": "COS 管理",
+          "when": "true",
+          "visibility": "visible"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run package",

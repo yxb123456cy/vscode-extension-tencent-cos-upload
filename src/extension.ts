@@ -222,7 +222,6 @@ async function selectCosConfig(
 			placeHolder: '请选择要使用的配置'
 		}
 	);
-
 	if (!selected) {
 		return;
 	}
