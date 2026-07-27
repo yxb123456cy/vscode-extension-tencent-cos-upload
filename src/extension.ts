@@ -5,6 +5,7 @@ import { ACTIVE_CONFIG_KEY, CONFIGS_KEY, MAX_IMAGE_SIZE, SECRET_KEY_PREFIX } fro
 import { createConfigId, createCosClient, getObjectUrl, isImageFile, normalizePrefix } from './utils';
 import * as path from 'path';
 import * as fs from 'fs';
+import { SidebarProvider } from './sidebarProvider';
 /** 使用Vscode加密存储API存储腾讯云访问所需双Key */
 async function saveCosCredentials(context: vscode.ExtensionContext, configId: string, credentials: CosCredentials) {
 	await context.secrets.store(
@@ -586,6 +587,22 @@ export function activate(context: vscode.ExtensionContext) {
 		)
 	];
 	context.subscriptions.push(...commands);
+	const sidebarProvider = new SidebarProvider(context.extensionUri);
+	// 注册 WebviewViewProvider，id 必须与 package.json 中 views 里的 id 一致
+	context.subscriptions.push(
+		/** 该注册WebViewProvidr必须要的两个参数：viewId: string, provider: vscode.WebviewViewProvider */
+		/** viewId 必须与package.json中的views里的id配置一致； provider 可以通过创建Provider对象 */
+		/** viewId：tencentCosUpload.sidebar  */
+		vscode.window.registerWebviewViewProvider(
+			SidebarProvider.viewType,
+			sidebarProvider,
+			// {
+			// 	webviewOptions: {
+			// 		retainContextWhenHidden: true
+			// 	}
+			// }
+		)
+	);
 }
 
 // This method is called when your extension is deactivated
