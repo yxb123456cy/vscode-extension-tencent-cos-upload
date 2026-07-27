@@ -1,11 +1,16 @@
 {
   "name": "tencent-cos-upload",
   "displayName": "tencent-cos-upload",
-  "description": "Tencent COS Upload - Upload files/folders to Tencent Cloud Object Storage with ease.",
-  "publisher": "9106e425-6044-6328-8af3-273311f4ab66",
+  "description": "Quickly upload files and folders to Tencent COS.",
+  "publisher": "LeafyCoding",
+  "icon": "resources/tencent-cos-upload.png",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yxb123456cy/vscode-extension-tencent-cos-upload.git"
   },
   "categories": [
     "Other"
@@ -46,14 +51,14 @@
         {
           "id": "tencentCosUpload",
           "title": "Tencent COS",
-          "icon": "resources/tencent-cloud-cos.svg"
+          "icon": "resources/tencent-cos-upload.png"
         }
       ]
     },
     "views": {
       "tencentCosUpload": [
         {
-          "icon": "resources/tencent-cloud-cos.svg",
+          "icon": "resources/tencent-cos-upload.png",
           "type": "webview",
           "id": "tencentCosUpload.sidebar",
           "name": "COS 管理",
