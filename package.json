@@ -1,5 +1,5 @@
 {
-  "name": "腾讯云COS图床",
+  "name": "tencent-cos-uploader",
   "displayName": "腾讯云COS图床",
   "description": "Quickly upload files and folders to Tencent COS.",
   "publisher": "9106e425-6044-6328-8af3-273311f4ab66",
