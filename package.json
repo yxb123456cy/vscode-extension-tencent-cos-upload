@@ -1,9 +1,9 @@
 {
-  "name": "tencent-cos-upload",
-  "displayName": "tencent-cos-upload",
+  "name": "腾讯云COS图床",
+  "displayName": "腾讯云COS图床",
   "description": "Quickly upload files and folders to Tencent COS.",
-  "publisher": "88bd168a-bb2d-60d7-af75-3ad1837828d6",
-  "icon": "resources/tencent-cos-upload_compressed.png",
+  "publisher": "9106e425-6044-6328-8af3-273311f4ab66",
+  "icon": "resources/logo.png",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.125.0"
